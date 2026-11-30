@@ -5,6 +5,7 @@
     "composite": false,
     "declaration": false,
     "noEmit": true,
+    "rootDir": "..",
     "module": "nodenext",
     "moduleResolution": "nodenext"
   },
