@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "managing-subscriptions-create-monthly",
+      "area": "framework",
+      "style": "clean",
+      "prompt": "In my AntelopeJS module, how do I start a monthly subscription for a customer who already saved a payment method?",
+      "expect": {
+        "skills": ["managing-subscriptions"],
+        "acceptable": ["antelopejs", "ajs-consume-interface"],
+        "mustMention": ["CreateSubscription"]
+      }
+    },
+    {
+      "id": "managing-subscriptions-past-due-casual",
+      "area": "framework",
+      "style": "casual",
+      "prompt": "customer's card failed and their sub is past_due, how do i switch them to a new card in my antelope module",
+      "expect": {
+        "skills": ["managing-subscriptions"],
+        "acceptable": ["antelopejs", "ajs-consume-interface"],
+        "mustMention": ["UpdateSubscriptionPaymentMethod"]
+      }
+    },
+    {
+      "id": "managing-subscriptions-error-guards",
+      "area": "framework",
+      "style": "clean",
+      "prompt": "How do I tell a declined renewal payment apart from an unknown subscription id when calling the AntelopeJS subscriptions interface?",
+      "expect": {
+        "skills": ["managing-subscriptions"],
+        "acceptable": ["antelopejs", "ajs-consume-interface"],
+        "mustMention": [
+          "isSubscriptionPaymentError",
+          "isSubscriptionNotFoundError"
+        ]
+      }
+    },
+    {
+      "id": "managing-subscriptions-one-off-payment-neighbour",
+      "area": "framework",
+      "style": "clean",
+      "prompt": "How do I charge a customer once for a single order through the AntelopeJS payment interface?",
+      "expect": {
+        "skills": ["taking-payments"],
+        "acceptable": ["antelopejs", "ajs-consume-interface"],
+        "avoid": ["managing-subscriptions"]
+      }
+    }
+  ]
+}
