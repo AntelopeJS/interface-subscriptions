@@ -52,6 +52,11 @@ import {
   InvalidSubscriptionRequestError,
   InvalidSubscriptionStateError,
   SubscriptionPaymentError,
+  isSubscriptionError,
+  isSubscriptionNotFoundError,
+  isInvalidSubscriptionRequestError,
+  isInvalidSubscriptionStateError,
+  isSubscriptionPaymentError,
   SUBSCRIPTION_STATUSES,
   SUBSCRIPTION_EVENT_TYPES,
   SUBSCRIPTION_METADATA_KEY,
@@ -65,6 +70,8 @@ import type {
   CancellationTiming,
 } from "@antelopejs/interface-subscriptions";
 ```
+
+Match an error with its `is…Error` guard, not with `instanceof` or `name`.
 
 ## Five rules that are easy to get wrong
 
