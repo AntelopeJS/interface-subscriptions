@@ -15,7 +15,9 @@ const CALLS = [
 ];
 
 it("declares every call the contract documents, and nothing undocumented", () => {
-  const declared = Object.entries(subscriptions)
+  /** @type {[string, { proxy?: object } | undefined][]} */
+  const exported = Object.entries(subscriptions);
+  const declared = exported
     .filter(([, value]) => IsInterfaceProxy(value?.proxy, "async"))
     .map(([name]) => name)
     .sort();
