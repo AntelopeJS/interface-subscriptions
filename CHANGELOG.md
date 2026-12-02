@@ -1,5 +1,36 @@
 # Changelog
 
+## v0.1.6
+
+[compare changes](https://github.com/AntelopeJS/interface-subscriptions/compare/v0.1.5...v0.1.6)
+
+### 🩹 Fixes
+
+- **test:** Type the exported entries for the stricter interface-core probe ([#68](https://github.com/AntelopeJS/interface-subscriptions/pull/68))
+- **lint:** Satisfy antelopejs(no-inherited-key-lookup) ([#70](https://github.com/AntelopeJS/interface-subscriptions/pull/70))
+
+### 📖 Documentation
+
+- **skills:** Add error guards to managing-subscriptions ([#67](https://github.com/AntelopeJS/interface-subscriptions/pull/67))
+- Link the quick start by absolute URL ([#69](https://github.com/AntelopeJS/interface-subscriptions/pull/69))
+
+### 📦 Build
+
+- **deps:** Move tooling-configs to 0.10.15 ([#61](https://github.com/AntelopeJS/interface-subscriptions/pull/61))
+- **deps:** Bump tooling-configs to 0.10.18 and core to 1.25 ([#65](https://github.com/AntelopeJS/interface-subscriptions/pull/65))
+
+### 🏡 Chore
+
+- **deps:** Update dependency @antelopejs/core to ~1.24.0 ([#62](https://github.com/AntelopeJS/interface-subscriptions/pull/62))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.10.16 ([#57](https://github.com/AntelopeJS/interface-subscriptions/pull/57))
+- **deps:** Update dependency @types/node to ^22.20.7 ([#64](https://github.com/AntelopeJS/interface-subscriptions/pull/64))
+- **deps:** Update dependency release-it to v21 ([#66](https://github.com/AntelopeJS/interface-subscriptions/pull/66))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.10.19 ([#63](https://github.com/AntelopeJS/interface-subscriptions/pull/63))
+
+### ❤️ Contributors
+
+- Antony Rizzitelli
+
 ## v0.1.5
 
 [compare changes](https://github.com/AntelopeJS/interface-subscriptions/compare/v0.1.4...v0.1.5)
