@@ -97,6 +97,7 @@ const DECLINED = {
 const ERRORS = [
   {
     name: "SubscriptionNotFoundError",
+    type: subscriptions.SubscriptionNotFoundError,
     build: () => new subscriptions.SubscriptionNotFoundError(SUBSCRIPTION_ID),
     withCode: () =>
       new subscriptions.SubscriptionNotFoundError(
@@ -106,6 +107,7 @@ const ERRORS = [
   },
   {
     name: "InvalidSubscriptionRequestError",
+    type: subscriptions.InvalidSubscriptionRequestError,
     build: () =>
       new subscriptions.InvalidSubscriptionRequestError("bad interval"),
     withCode: () =>
@@ -116,6 +118,7 @@ const ERRORS = [
   },
   {
     name: "InvalidSubscriptionStateError",
+    type: subscriptions.InvalidSubscriptionStateError,
     build: () =>
       new subscriptions.InvalidSubscriptionStateError("already ended"),
     withCode: () =>
@@ -127,26 +130,27 @@ const ERRORS = [
   },
   {
     name: "SubscriptionPaymentError",
+    type: subscriptions.SubscriptionPaymentError,
     build: () => new subscriptions.SubscriptionPaymentError(DECLINED),
     withCode: () =>
       new subscriptions.SubscriptionPaymentError(DECLINED, PROVIDER_CODE),
   },
 ];
 
-for (const { name, build, withCode } of ERRORS) {
+for (const { name, type, build, withCode } of ERRORS) {
   it(`${name} can be caught as itself and as a SubscriptionError`, () => {
     const error = build();
 
     assert.ok(error instanceof Error);
     assert.ok(error instanceof subscriptions.SubscriptionError);
-    assert.ok(error instanceof subscriptions[name]);
+    assert.ok(error instanceof type);
     assert.equal(error.name, name);
     assert.ok(error.message.length > 0);
 
     for (const other of ERRORS) {
       if (other.name === name) continue;
       assert.equal(
-        error instanceof subscriptions[other.name],
+        error instanceof other.type,
         false,
         `catching ${other.name} must not also catch ${name}`,
       );
