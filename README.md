@@ -229,7 +229,7 @@ executable specification for the rest.
 | Package                         | Supported | Tested with |
 | ------------------------------- | --------- | ----------- |
 | `@antelopejs/interface-core`    | `~0.5.0`  | `0.5.4`     |
-| `@antelopejs/interface-payment` | `~0.2.0`  | `0.2.1`     |
+| `@antelopejs/interface-payment` | `~0.2.0`  | `0.2.4`     |
 
 <!-- antelopejs-docs-compat:end -->
 
