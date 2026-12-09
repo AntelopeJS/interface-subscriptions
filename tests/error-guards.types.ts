@@ -13,7 +13,6 @@ import type {
   SubscriptionPaymentError,
 } from "../src/index";
 
-type Proof<Flag extends true> = Flag;
 type Narrows<Value, Target> = [Value] extends [Target] ? true : false;
 
 /** Narrows the value a strict `catch (error)` clause binds, which is `unknown`. */
@@ -22,30 +21,19 @@ export function narrowCaught(): void {
     return;
   } catch (error) {
     if (isSubscriptionError(error)) {
-      const narrowed: Proof<Narrows<typeof error, SubscriptionError>> = true;
-      void narrowed;
+      true satisfies Narrows<typeof error, SubscriptionError>;
     }
     if (isSubscriptionNotFoundError(error)) {
-      const narrowed: Proof<Narrows<typeof error, SubscriptionNotFoundError>> =
-        true;
-      void narrowed;
+      true satisfies Narrows<typeof error, SubscriptionNotFoundError>;
     }
     if (isInvalidSubscriptionRequestError(error)) {
-      const narrowed: Proof<
-        Narrows<typeof error, InvalidSubscriptionRequestError>
-      > = true;
-      void narrowed;
+      true satisfies Narrows<typeof error, InvalidSubscriptionRequestError>;
     }
     if (isInvalidSubscriptionStateError(error)) {
-      const narrowed: Proof<
-        Narrows<typeof error, InvalidSubscriptionStateError>
-      > = true;
-      void narrowed;
+      true satisfies Narrows<typeof error, InvalidSubscriptionStateError>;
     }
     if (isSubscriptionPaymentError(error)) {
-      const narrowed: Proof<Narrows<typeof error, SubscriptionPaymentError>> =
-        true;
-      void narrowed;
+      true satisfies Narrows<typeof error, SubscriptionPaymentError>;
     }
   }
 }
