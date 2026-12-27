@@ -101,7 +101,7 @@ const signupPayment = await CreatePayment(
     savePaymentMethod: true,
     returnUrl,
   },
-  `save-${accountId}`,
+  `save-${signupId}`, // new for every method you save
 );
 if (!["succeeded", "authorized"].includes(signupPayment.status)) {
   // Persist the payment ID and resume after verified settlement or payer action.
@@ -120,7 +120,7 @@ const subscription = await CreateSubscription(
     intervalCount: 1,
     trialEnd: Date.now() + 14 * 24 * 60 * 60 * 1000, // optional; or billingAnchor, not both
   },
-  `subscribe-${accountId}`, // idempotency key: derive it from your record
+  `subscribe-${signupId}`, // same for a retry, new to subscribe again
 );
 ```
 
