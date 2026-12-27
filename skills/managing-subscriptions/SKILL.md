@@ -107,8 +107,11 @@ if (!["succeeded", "authorized"].includes(signupPayment.status)) {
   // Persist the payment ID and resume after verified settlement or payer action.
   return;
 }
-const [method] = await ListPaymentMethods(customer);
-if (!method) throw new Error("No saved payment method after signup");
+const methods = await ListPaymentMethods(customer);
+const method = methods.find(
+  (saved) => saved.id === signupPayment.paymentMethod,
+);
+if (!method) throw new Error("Signup payment has no saved method");
 
 const subscription = await CreateSubscription(
   {
