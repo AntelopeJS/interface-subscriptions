@@ -247,7 +247,7 @@ export const SUBSCRIPTION_EVENT_TYPES = Object.freeze([
  * | --- | --- |
  * | `subscription.created` | The subscription exists. |
  * | `subscription.payment_succeeded` | A period was paid for, including the first. |
- * | `subscription.payment_failed` | Charging a period failed; the status is `past_due`. |
+ * | `subscription.payment_failed` | Charging a period failed. The status is `past_due`, or `canceled` when no retry is left. |
  * | `subscription.canceled` | The subscription ended, for any {@link SubscriptionEndReason}. |
  */
 export type SubscriptionEventType = (typeof SUBSCRIPTION_EVENT_TYPES)[number];
