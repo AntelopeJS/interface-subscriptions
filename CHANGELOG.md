@@ -1,5 +1,43 @@
 # Changelog
 
+## v0.2.0
+
+[compare changes](https://github.com/AntelopeJS/interface-subscriptions/compare/v0.1.6...v0.2.0)
+
+### 🩹 Fixes
+
+- **lint:** Replace useless void with satisfies in error guard types ([#74](https://github.com/AntelopeJS/interface-subscriptions/pull/74))
+- **deps:** Move to interface-payment 0.3 ([#92](https://github.com/AntelopeJS/interface-subscriptions/pull/92))
+
+### 📖 Documentation
+
+- Correct the payment_failed status and the Mollie implementation ([#90](https://github.com/AntelopeJS/interface-subscriptions/pull/90))
+- Fix the billing examples' idempotency keys and method choice ([#91](https://github.com/AntelopeJS/interface-subscriptions/pull/91))
+
+### 🏡 Chore
+
+- **deps:** Update antelopejs packages ([#71](https://github.com/AntelopeJS/interface-subscriptions/pull/71))
+- **deps:** Update dependency @antelopejs/core to v1.25.5 ([#75](https://github.com/AntelopeJS/interface-subscriptions/pull/75))
+- **deps:** Update non-major dependencies ([#73](https://github.com/AntelopeJS/interface-subscriptions/pull/73))
+- **deps:** Update antelopejs tooling configs ([#72](https://github.com/AntelopeJS/interface-subscriptions/pull/72))
+- **deps:** Update dependency @antelopejs/core to ~1.26.0 ([#77](https://github.com/AntelopeJS/interface-subscriptions/pull/77))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.11.7 ([#76](https://github.com/AntelopeJS/interface-subscriptions/pull/76))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.11.8 ([#78](https://github.com/AntelopeJS/interface-subscriptions/pull/78))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.11.9 ([#80](https://github.com/AntelopeJS/interface-subscriptions/pull/80))
+- **deps:** Update antelopejs packages ([#79](https://github.com/AntelopeJS/interface-subscriptions/pull/79))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.11.10 ([#81](https://github.com/AntelopeJS/interface-subscriptions/pull/81))
+- **deps:** Update dependency @types/node to ^22.20.8 ([#82](https://github.com/AntelopeJS/interface-subscriptions/pull/82))
+- **deps:** Update pnpm to v10.34.10 ([#83](https://github.com/AntelopeJS/interface-subscriptions/pull/83))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.11.13 ([#84](https://github.com/AntelopeJS/interface-subscriptions/pull/84))
+- **deps:** Update dependency @antelopejs/core to v1.26.2 ([#85](https://github.com/AntelopeJS/interface-subscriptions/pull/85))
+- **deps:** Update dependency @antelopejs/tooling-configs to ~0.12.0 ([#86](https://github.com/AntelopeJS/interface-subscriptions/pull/86))
+- **deps:** Update antelopejs packages ([#87](https://github.com/AntelopeJS/interface-subscriptions/pull/87))
+- **deps:** Update antelopejs packages ([#88](https://github.com/AntelopeJS/interface-subscriptions/pull/88))
+
+### ❤️ Contributors
+
+- Antony Rizzitelli
+
 ## v0.1.6
 
 [compare changes](https://github.com/AntelopeJS/interface-subscriptions/compare/v0.1.5...v0.1.6)
