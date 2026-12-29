@@ -13,14 +13,13 @@ import {
   CHARGEABLE,
   DAY_MS,
   DECLINES_LATER,
-  LONGEST_MONTH_MS,
   PERIOD_VALUE,
-  SHORTEST_MONTH_MS,
   SUITE_TIMEOUT,
   TEST_METHOD,
   TEST_METHOD_DECLINES_LATER,
   TRIAL_DAYS,
   assertKeptTime,
+  assertPeriodLength,
   inWholeSeconds,
   listsAsNewerFrom,
   assertSubscriptionContract,
@@ -50,12 +49,7 @@ describe(`creating a subscription (${CHARGEABLE})`, function () {
     assert.ok(subscription.latestPayment, "the first charge must be recorded");
     assert.ok(subscription.currentPeriodStart <= Date.now());
     assert.ok(subscription.currentPeriodStart >= before - DAY_MS);
-    const length =
-      subscription.currentPeriodEnd - subscription.currentPeriodStart;
-    assert.ok(
-      length >= SHORTEST_MONTH_MS && length <= LONGEST_MONTH_MS,
-      `a one-month period lasted ${length / DAY_MS} days`,
-    );
+    assertPeriodLength(subscription, 1);
   });
 
   it("charges the first period as an off-session payment it can be told by", async () => {
@@ -111,12 +105,7 @@ describe(`creating a subscription (${CHARGEABLE})`, function () {
 
     assert.equal(subscription.intervalCount, 3);
     assert.deepEqual(subscription.metadata, metadata);
-    const length =
-      subscription.currentPeriodEnd - subscription.currentPeriodStart;
-    assert.ok(
-      length >= 3 * SHORTEST_MONTH_MS && length <= 3 * LONGEST_MONTH_MS,
-      `a three-month period lasted ${length / DAY_MS} days`,
-    );
+    assertPeriodLength(subscription, 3);
   });
 
   it("replays the original subscription for a repeated idempotency key", async () => {

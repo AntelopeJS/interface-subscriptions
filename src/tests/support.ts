@@ -29,7 +29,8 @@ export const DAY_MS = 24 * 60 * 60 * 1000;
 const SHORTEST_MONTH_DAYS = 28;
 const LONGEST_MONTH_DAYS = 31;
 export const SHORTEST_MONTH_MS = SHORTEST_MONTH_DAYS * DAY_MS;
-export const LONGEST_MONTH_MS = LONGEST_MONTH_DAYS * DAY_MS;
+/** 31 days, and the hour a month gains when daylight saving time ends. */
+export const LONGEST_MONTH_MS = LONGEST_MONTH_DAYS * DAY_MS + 60 * 60 * 1000;
 export const TRIAL_DAYS = 14;
 
 const SECOND_MS = 1000;
@@ -37,6 +38,19 @@ const SECOND_MS = 1000;
 const LONGEST_DAY_MS = 25 * 60 * 60 * 1000;
 const DECIMAL = 10;
 const TICK_MARGIN = 1.1;
+
+/** Asserts a period of `months` months lasts what those months can. */
+export function assertPeriodLength(
+  subscription: { currentPeriodStart: number; currentPeriodEnd: number },
+  months: number,
+): void {
+  const length =
+    subscription.currentPeriodEnd - subscription.currentPeriodStart;
+  assert.ok(
+    length >= months * SHORTEST_MONTH_MS && length <= months * LONGEST_MONTH_MS,
+    `a ${months}-month period lasted ${length / DAY_MS} days`,
+  );
+}
 
 /** A time `ahead` from now, on a whole second, which a provider that keeps seconds echoes exactly. */
 export function inWholeSeconds(ahead: number): number {
