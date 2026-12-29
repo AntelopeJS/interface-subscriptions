@@ -1,5 +1,26 @@
 # Changelog
 
+## v0.2.1
+
+[compare changes](https://github.com/AntelopeJS/interface-subscriptions/compare/v0.2.0...v0.2.1)
+
+### 🩹 Fixes
+
+- Allow day precision for trialEnd and billingAnchor ([#93](https://github.com/AntelopeJS/interface-subscriptions/pull/93))
+- **tests:** Allow a month that holds the autumn clock change ([#95](https://github.com/AntelopeJS/interface-subscriptions/pull/95))
+
+### 💅 Refactors
+
+- **docs,tests:** Remove redundant assertions and stale provider docs ([#94](https://github.com/AntelopeJS/interface-subscriptions/pull/94))
+
+### 🏡 Chore
+
+- **deps:** Update antelopejs packages ([#89](https://github.com/AntelopeJS/interface-subscriptions/pull/89))
+
+### ❤️ Contributors
+
+- Antony Rizzitelli
+
 ## v0.2.0
 
 [compare changes](https://github.com/AntelopeJS/interface-subscriptions/compare/v0.1.6...v0.2.0)
