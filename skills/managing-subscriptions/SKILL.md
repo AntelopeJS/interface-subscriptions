@@ -127,6 +127,11 @@ const subscription = await CreateSubscription(
 );
 ```
 
+A provider may keep `trialEnd` and `billingAnchor` only to a calendar day: it
+then moves a whole second later, by less than 25 hours, never earlier. Read
+`trialEnd` and `currentPeriodEnd` from the returned subscription instead of
+assuming the time you asked for.
+
 Periods count from the anchor in UTC calendar units: anchored on 31 January, it
 renews on 28 February, then 31 March.
 

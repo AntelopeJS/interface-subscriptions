@@ -33,12 +33,30 @@ export const LONGEST_MONTH_MS = LONGEST_MONTH_DAYS * DAY_MS;
 export const TRIAL_DAYS = 14;
 
 const SECOND_MS = 1000;
+/** A calendar day lasts 25 hours when daylight saving time ends. */
+const LONGEST_DAY_MS = 25 * 60 * 60 * 1000;
 const DECIMAL = 10;
 const TICK_MARGIN = 1.1;
 
-/** A time `ahead` from now, on a whole second, which every provider can echo exactly. */
+/** A time `ahead` from now, on a whole second, which a provider that keeps seconds echoes exactly. */
 export function inWholeSeconds(ahead: number): number {
   return Math.floor((Date.now() + ahead) / SECOND_MS) * SECOND_MS;
+}
+
+/**
+ * Asserts a provider kept a trial end or a billing anchor as the contract
+ * allows: never earlier than the whole second asked for, and less than one
+ * calendar day later.
+ */
+export function assertKeptTime(
+  kept: number | undefined,
+  asked: number,
+  label: string,
+): asserts kept is number {
+  assert.ok(
+    kept !== undefined && kept >= asked && kept - asked < LONGEST_DAY_MS,
+    `${label} is ${kept}, for ${asked} asked: it must be that time or less than a day later`,
+  );
 }
 
 /**
