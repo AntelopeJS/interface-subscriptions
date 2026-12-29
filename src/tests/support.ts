@@ -317,11 +317,11 @@ export async function subscribe(
  * Asserts that a call rejects with exactly the given error class, rather than
  * any Error at all.
  */
-export async function rejectsWith(
+export async function rejectsWith<T extends Error>(
   work: Promise<unknown>,
-  expected: abstract new (...args: never[]) => Error,
+  expected: abstract new (...args: never[]) => T,
   label: string,
-): Promise<Error> {
+): Promise<T> {
   const error: unknown = await work.then(
     () => undefined,
     (reason: unknown) => reason,

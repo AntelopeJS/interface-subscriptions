@@ -27,7 +27,7 @@ This package declares the contract and ships no billing logic. Wire a module
 that implements it:
 
 - A payment module whose provider fires renewals itself implements it natively
-  (Stripe, PayPal, Mollie).
+  (Stripe, Mollie).
 - For any other `@antelopejs/interface-payment` provider, wire
   `@antelopejs/payment-subscriptions`. It runs the renewal clock itself, with
   saved methods and off-session charges.
@@ -198,12 +198,8 @@ submodules or workspace overrides.
 ## Conformance suite
 
 `src/tests/` ships in the package as `dist/tests` and runs against whichever
-module implements the interface. It checks much less than the payment suite, on
-purpose. A test cannot wait a month for a renewal. For a native provider, the
-suite covers creation, reading, cancellation, method changes, and request
-validation, but not renewals. The generic fallback has its own suite, which
-drives an injected clock through every renewal path. That suite is the
-executable specification for the rest.
+module implements the interface; [the implementation guide](./docs/4.implementing.md#the-conformance-suite)
+lists what it covers.
 
 | Variable                                            | Purpose                                                                                                       |
 | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
