@@ -157,7 +157,10 @@ export interface Subscription {
    * charged, unless {@link Subscription.cancelAtPeriodEnd} is set.
    */
   currentPeriodEnd: number;
-  /** Unix epoch milliseconds. Present when the subscription began with a trial. */
+  /**
+   * Unix epoch milliseconds. Present when the subscription began with a trial.
+   * The time the provider kept, which may be later than the one asked for.
+   */
   trialEnd?: number;
   /** The subscription ends at `currentPeriodEnd` instead of renewing. */
   cancelAtPeriodEnd: boolean;
@@ -213,15 +216,21 @@ export interface SubscriptionRequest {
   /**
    * Unix epoch milliseconds. Start with a free trial that ends here; the first
    * charge is made at this time. Must be in the future. Mutually exclusive with
-   * `billingAnchor`. Kept at the provider's precision, which is at least the
-   * second: pass a whole second to have it echoed exactly.
+   * `billingAnchor`.
+   *
+   * Kept at the provider's precision, which may be as coarse as a calendar
+   * day. A whole second is either kept exactly or moved later, by less than 25
+   * hours, never earlier. {@link Subscription.trialEnd} and
+   * `currentPeriodEnd` report the time the provider kept.
    */
   trialEnd?: number;
   /**
    * Unix epoch milliseconds. Start the first paid period here rather than now;
    * nothing is charged before it, and the status is `active` meanwhile. Must
-   * be in the future. Mutually exclusive with `trialEnd`. Kept at the
-   * provider's precision, which is at least the second.
+   * be in the future. Mutually exclusive with `trialEnd`.
+   *
+   * Kept at the provider's precision, as {@link SubscriptionRequest.trialEnd}
+   * is. `currentPeriodEnd` reports the time the provider kept.
    */
   billingAnchor?: number;
   /** Shown to the payer where supported. */

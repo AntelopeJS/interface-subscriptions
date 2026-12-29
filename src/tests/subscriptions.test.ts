@@ -20,6 +20,7 @@ import {
   TEST_METHOD,
   TEST_METHOD_DECLINES_LATER,
   TRIAL_DAYS,
+  assertKeptTime,
   inWholeSeconds,
   listsAsNewerFrom,
   assertSubscriptionContract,
@@ -79,8 +80,8 @@ describe(`creating a subscription (${CHARGEABLE})`, function () {
     const subscription = await subscribe(payer, { trialEnd });
 
     assert.equal(subscription.status, "trialing");
-    assert.equal(subscription.trialEnd, trialEnd);
-    assert.equal(subscription.currentPeriodEnd, trialEnd);
+    assertKeptTime(subscription.trialEnd, trialEnd, "trialEnd");
+    assert.equal(subscription.currentPeriodEnd, subscription.trialEnd);
     assert.equal(
       subscription.latestPayment,
       undefined,
@@ -95,7 +96,11 @@ describe(`creating a subscription (${CHARGEABLE})`, function () {
 
     assert.equal(subscription.status, "active");
     assert.equal(subscription.trialEnd, undefined);
-    assert.equal(subscription.currentPeriodEnd, billingAnchor);
+    assertKeptTime(
+      subscription.currentPeriodEnd,
+      billingAnchor,
+      "currentPeriodEnd",
+    );
     assert.equal(subscription.latestPayment, undefined);
   });
 
