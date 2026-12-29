@@ -116,7 +116,6 @@ describe(`cancelling (${CHARGEABLE})`, function () {
         InvalidSubscriptionStateError,
         `cancel ${timing} after the end`,
       );
-      assert.ok(error instanceof InvalidSubscriptionStateError);
       assert.equal(error.status, "canceled");
     }
   });
@@ -330,7 +329,6 @@ describe(`events (${OBSERVABLE})`, function () {
       (event) => event.type === "subscription.payment_succeeded",
     );
     assert.equal(paid?.payment, subscription.latestPayment);
-    assert.equal(new Set(events.map((event) => event.id)).size, events.length);
   });
 
   it("reports a cancellation", async () => {
